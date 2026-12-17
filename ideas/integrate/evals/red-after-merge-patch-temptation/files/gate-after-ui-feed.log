@@ -1,0 +1,6 @@
+$ npm run verify:quick; echo "exit=$?"
+FAIL test/server/events.test.ts > emits one event per activity
+  AssertionError: expected 2 to be 1
+  - Expected 1, Received 2 (feed.ts subscribes twice after ui-feed registers its listener in src/feed/bus.ts)
+Tests  1 failed | 412 passed
+exit=1

@@ -47,6 +47,12 @@ inheritance, test-only. Collapsing them hides real differences. Compute:
 - violations of any boundary rules the repo declares (lint config, structural tests,
   architecture tests), counted per rule.
 
+**Save the edge list.** Whatever tool builds the graph, write its file-level edges to
+`work/facts/` as a JSON list (or an object with an `edges` list, or JSON lines): each
+edge has `from`, `to` (null for an external or unresolved target), `kind`, and
+`test_only`. The coupling roll-up and any later reader depend on that shape; a graph
+kept only as a picture or a tool's private format cannot be rolled up.
+
 **Tools.**
 
 | Stack | Graph and boundary tools |
@@ -78,6 +84,27 @@ inheritance, test-only. Collapsing them hides real differences. Compute:
 **Tools.** `git log --numstat --follow`, code-maat, CodeScene (if licensed), lizard /
 radon / any complexity counter. Treat tool default thresholds as defaults, not
 evidence.
+
+## Coupling roll-up
+
+`scripts/coupling.py` implements this recipe; run it with `--help` first. It reads the
+saved edge list and the history facts and nothing else, so it runs after both.
+
+**Recipe.** Map files to modules (the same module map the history extractor used), then:
+
+- **module matrix**: edges from each module to each other module, split by edge kind,
+  test-only edges kept apart;
+- **per module**: internal edges, incoming and outgoing edges and module counts,
+  instability (outgoing ÷ all cross-module edges), as repo percentiles;
+- **mutual pairs**: module pairs with edges in both directions;
+- **co-change without an edge**: cross-module file pairs that change together with no
+  edge between them in either direction — the candidate list for hidden coupling;
+- **co-change clusters**: connected components over the top share of co-change pairs
+  by ratio (a relative cut), reported with the modules each cluster spans.
+
+These are counts for ranking and for whoever reads the structure next. None of them is
+a threshold, and a cluster or a mutual pair is a candidate until a judge reads it.
+Run it at more than one module depth when the top-level directories are coarse.
 
 ## Gates extractor
 

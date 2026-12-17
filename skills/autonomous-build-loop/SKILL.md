@@ -149,7 +149,7 @@ files: `references/state-ledger.md`. Scheduling and unattended detach:
 | **2b · Design review** | Fresh-eyes architecture check before code. | `architecture-critic` | **FULL items that introduce new structure or boundaries** — otherwise skip |
 | **3 · Build** | Workspace isolation, parallel dispatch from the plan's groups, red-first tests, deviation handling, plan-fidelity diff, the done-claim gate, commit. Capture `BUILD / GATE / RUNTIME_PROOF / DEVIATIONS / LEARNINGS`. | `build-and-verify` | every item |
 | **4 · Review** | Independent read-only review of the diff against plan and spec, by an agent that is not the author. Capture `REVIEW / BLOCKERS / FINDINGS`. | `code-review` | every item — **gate, not option** |
-| **5 · Runtime QA** | Drive the real artifact through the spec's user-facing acceptance criteria; report only what was observed, plus what wasn't covered. Capture `QA / BUILD_UNDER_TEST / VERDICT / NOT_COVERED`. | `runtime-qa` | every item touching user-facing behavior |
+| **5 · Runtime QA** | Drive the real artifact through the spec's user-facing acceptance criteria; report only what was observed, plus what wasn't covered. Capture `QA / BUILD_UNDER_TEST / VERDICT / SCREENS / SIGNOFF / NOT_COVERED`. An item whose plan lists surfaces is not released while `SIGNOFF` is `pending`: park it as a decision needed and carry on with the next item. | `runtime-qa` | every item touching user-facing behavior |
 | **6 · Integrate** | **Yours, not delegated.** Merge one branch at a time, re-run the full gate on the integrated tree, advance the mainline only on green. Record the SHA. | the loop itself | every item |
 
 Phase 3 owns everything about *how* an item gets built — isolation, executor briefs,

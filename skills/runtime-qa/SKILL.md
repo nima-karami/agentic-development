@@ -187,6 +187,15 @@ rebuilt/ported surface:
   One port shipped visually wrong because its reference was deleted in the same commit
   that replaced it, leaving nothing to compare against.
 - Where the reference is a design source rather than a previous build, say which.
+- **When the plan lists surfaces with design references, compare every one.** Build a
+  side-by-side page: each capture next to its reference, per shipped theme. For each
+  surface write what differs, region by region — text style, alignment, spacing, the
+  component used — not an overall impression. A listed surface with no capture or no
+  reference is `not covered`, and the verdict cannot be `pass`.
+- **That comparison is preparation, not the verdict.** A model reading two images
+  misses fine differences, and the builder is never the judge. The person named for
+  design sign-off — the owner unless someone else is named — approves on the page.
+  Until they have, sign-off is `pending` and the change is not released.
 - Check the states assertions don't reach: hover/focus/active, disabled, loading,
   empty, error, long text, smallest and largest supported viewport.
 - If no baseline can be obtained, say so and mark the fidelity check **not covered**
@@ -210,6 +219,7 @@ Then end your output with exactly this block:
 QA: <report path>
 BUILD_UNDER_TEST: <repo> <branch>@<sha>
 VERDICT: pass|fail|partial
+SCREENS: <compared>/<listed in the plan>   SIGNOFF: approved|pending|not-needed   # page: <path>
 NOT_COVERED: <list or "none">
 ```
 
@@ -217,6 +227,8 @@ NOT_COVERED: <list or "none">
 incomplete coverage:** `fail` whenever anything in scope was observed broken, however
 much else went unreached. `partial` only when nothing in scope was observed broken and
 something was unreached, blocked, or unobservable — the no-harness case included.
+`SIGNOFF: pending` caps the verdict at `partial`; unattended, record it as a decision
+needed and do not release. `not-needed` only when the plan lists no surfaces.
 Severity is about the user, not the code. Every finding carries a repro from a stated
 starting state, and evidence by path.
 

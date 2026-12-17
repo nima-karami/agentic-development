@@ -58,9 +58,33 @@ chain). Each stage ends with a **machine-parseable handoff block** (`SPEC:/TIER:
 Origins: `agent-human-repo` → `solidify-repo`; `agent-driven-architecture-design` →
 `architecture-critic`; `agent-driven-feature-spec` → `feature-spec`;
 `long-running-agents` → `autonomous-build-loop`; `accelerated-human-cognition` →
-`guided-learning`. `implementation-plan`,
+`guided-learning` and `layered-brief` (with the 2026-11 baseline of agent-written
+reports and diagrams). `implementation-plan`,
 `build-and-verify`, `code-review`, `runtime-qa` and `create-project-plugin` came from
-the 2026-09 field retro across Conduit and Vega plus a hand-built project plugin.
+the 2026-09 field retro across Conduit and Vega plus a hand-built project plugin. `task-card` came from
+the 2026-11 audit of 66 agent-maintained Conduit board cards (intent overwritten by
+build reports). `design-foundation` and `design-iterations` came from the 2026-11 owner-judged
+UX A/B on Conduit (Intent skills vs none: a tie; detailed briefs made every run converge).
+`as-built-design-review` came from the 2026-12 Conduit audit (the audit checks fidelity and
+may not judge the design) and a no-skill baseline on that record: a good review with no
+drivers, a rebuilt graph, hotspots judged from outlines, no options and no challenge.
+`harness-retro` came from the 2026-12 Conduit unreviewed-UI retro and a no-skill baseline
+on it (the note taken as fact, no agreed problem statement, options from recall only),
+with a project retro skill as the model for transcript mining.
+
+## The friction log
+
+Every session on this machine logs user frustration to `~/projects/agentic-lab-evidence/friction/` (one file
+per incident, `status: open`, indexed in `INDEX.md`) and carries on with its work. It
+does not investigate. **This lab is where the log is reviewed**, when the user asks or
+before designing or changing a skill or harness rule.
+
+Review it with the `harness-retro` skill: evidence from the transcripts, a problem
+statement agreed with the user, then options from this repo's research, a web lookup
+and the session's own knowledge, each with its kind, change type, home, enforcement,
+effort and risk. The retro proposes; a chosen skill change goes through the pipeline
+above with the entry as RED evidence. Recurring causes across entries are the input
+for new harness rules.
 
 ## Skills: structure, house style, and dual location
 
@@ -81,7 +105,8 @@ frontmatter (`name`, `description`, `allowed-tools`). Match the house style:
   SKIP / LITE / FULL tiers.
 - **Cross-cutting canon is worded identically wherever it appears** (gate integrity,
   done-claim gate, evidence rules, model-tier rule, script-over-manual, learnings
-  tags, concurrency hygiene, over-production, settled decisions). Copy, don't
+  tags, concurrency hygiene, over-production, settled decisions, and the writing-voice
+  tells shared by `humanize-writing` and `layered-brief`). Copy, don't
   paraphrase — one search must find every copy.
 - **No "Provenance" sections. Single-purpose skills never name sibling skills.**
   Exception: orchestrator-class skills (`autonomous-build-loop`,
@@ -102,5 +127,11 @@ When asked to "update the skill," update **both** copies unless told otherwise.
   in a new commit does not erase it from history.
 - Throwaway artifacts (test design docs, GREEN scratch repos, subject outputs) go to
   the OS temp dir, never the repo.
+- **No other project's documents in this repo.** Run reports, audit and design
+  review outputs, PRDs and anything else that describes another project live in that project's
+  own repo. The private evidence repo `~/projects/agentic-lab-evidence/` holds two things
+  only: `friction/` (what went wrong, logged by every session) and `retros/` (what this lab
+  found when it looked). Commit and push there after writing. `docs/` is git-ignored here
+  as a safety net.
 - Field evidence lives in `G:\awby\projects\vega-life-os` (the worked example) and
   `G:\awby\projects\conduit`; re-read their `docs/runs` before improving a skill.

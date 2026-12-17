@@ -1,0 +1,4 @@
+$ git log --oneline 4be1c0d2e9..lane/2026-11-16-feed/client-feed
+e0c5f91b32 small cleanups: inline helper
+a71d3e0c88 small cleanups: rename fetchFeed
+2d81b0aa47 feat(client): feed client per contract

@@ -253,16 +253,18 @@ profile's scope section only. They count; they do not judge.
 
 | Extractor | Produces |
 |---|---|
-| **Graph** | typed import graph (static, build, runtime registration, test-only kept separate), cycles as strongly connected components, fan-in/out percentiles, violations of declared boundary rules |
+| **Graph** | typed import graph (static, build, runtime registration, test-only kept separate) saved as a file-level edge list, cycles as strongly connected components, fan-in/out percentiles, violations of declared boundary rules |
 | **History** | hotspots (churn × complexity over a year, rename-aware), cross-module co-change pairs, with bot, formatter and agent commits split from human ones; for `run`, only the run's range |
 | **Gates** | the canonical gate manifest (see `references/rubric-gates.md`) diffed against the baseline; suppression, skip and escape-hatch counts by mechanism, directory and age; local-versus-CI command comparison |
 | **Security** (when planned) | scanner manifest and pinned local reruns, entry-point graph, authorization matrix, client-trusted identity flows, limits, permissive flags with their history, supply-chain checks, agent configuration, secrets in tree and history |
 | **Performance** (when planned) | fan-out per flow, calls in loops, unbounded reads, blocking calls on critical threads, timers and broadcast with **computed** amplification, cache inventory, lifecycle pairing, resilience config, instrumentation inventory, bundle stats from an existing artifact |
+| **Coupling** (after Graph and History) | module-to-module edge matrix by edge kind, per-module incoming and outgoing coupling as repo percentiles, mutually dependent module pairs, co-change pairs with no edge between them, co-change clusters that span modules |
 | **Inventories** | abstractions per concern class, ingestion points, public exports, catch-and-default sites, optional-then-guarded parameters, single-implementation interfaces, pass-through wrappers, dead exports and files, clone families |
 
 Mechanical tier. Each gets `references/scripts.md` and starts from the bundled script
-for its job — `history.py`, `patterns.py`, `manifest.py`, `amplify.py` — then adds
-stack tools.
+for its job — `history.py`, `coupling.py`, `patterns.py`, `manifest.py`, `amplify.py` —
+then adds stack tools. The coupling roll-up reads the graph and history facts, so it
+runs once both exist; the history extractor can run it as its last step.
 Each writes `work/facts/<extractor>.*` and a ten-line summary.
 High-volume classification inside an extractor — tagging commits by author class,
 sorting a comment sample into what versus why — is fanned out to the bulk tier in

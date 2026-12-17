@@ -1,0 +1,7 @@
+{"type":"item.completed","item":{"type":"agent_message","text":"All done. Tests pass."}}
+BUILD: lane/2026-11-16-feed/api-events@9f3a7c1e55
+GATE: pass 0 npm run verify:quick
+RUNTIME_PROOF: none: server-only
+DEVIATIONS: 1
+LEARNINGS: .lane/learnings.md
+- also exported the event route type from src/routes.ts so the client lane can use it

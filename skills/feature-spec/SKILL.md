@@ -135,16 +135,18 @@ note them.
 
 ## Output and handoff
 
-Write to the project's spec location when it has one; `docs/specs/<feature-slug>.md`
-is the default. Create the directory only at write time — never while drafting (no
-empty dirs left in the tree).
+When the request came from a card on a work board, the spec is a spec document linked
+to that card and nowhere else; the card itself is never edited, and `SPEC:` is the
+document's link. Otherwise write to the project's spec location when it has one;
+`docs/specs/<feature-slug>.md` is the default. Create the directory only at write
+time — never while drafting (no empty dirs left in the tree).
 
 - **Interactive:** present the spec, then write it on the user's go.
 - **Autonomous:** write it directly and return a final message in this exact shape so
   the loop can parse it:
 
   ```
-  SPEC: <path to the spec>
+  SPEC: <path or card link to the spec>
   TIER: LITE|FULL
   DECISIONS_NEEDED: none | <n> (highest: high|normal)
   ```

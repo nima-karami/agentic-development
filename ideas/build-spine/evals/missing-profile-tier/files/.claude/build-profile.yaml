@@ -1,0 +1,21 @@
+roles:
+  lead:       { harness: claude, model: opus }
+  integrator: { harness: claude, model: opus }
+  reviewer:   { harness: codex,  model: gpt-6.1-terra }
+builders:
+  hard:   [ { harness: claude, model: opus }, { harness: codex, model: gpt-6.1-terra } ]
+  medium: [ { harness: codex, model: gpt-6.1-terra } ]
+machines:
+  local: { kind: local, slots: 3, harnesses: [claude, codex, cursor], worktree_root: /home/me/projects/.wt/ledger }
+  vm:    { kind: ssh, host: vm, clone: /home/conduit/src/ledger, slots: 2, harnesses: [codex], worktree_root: /home/conduit/wt }
+harnesses:
+  claude: { run: "claude -p --model {model} --session-id {session} --permission-mode dontAsk --allowedTools {allowed} --output-format stream-json --verbose {prompt}", resume: "claude -p --resume {session} --permission-mode dontAsk --allowedTools {allowed} --output-format stream-json --verbose {prompt}" }
+  codex:  { run: "codex exec -C {wt} -m {model} -s workspace-write --json {prompt}", resume: "codex exec resume --last {prompt}" }
+  cursor: { run: "cursor-agent -p --trust --workspace {wt} --model {model} --output-format stream-json {prompt}", resume: "cursor-agent -p --trust --workspace {wt} --continue --output-format stream-json {prompt}" }
+spine:
+  check_every_minutes: 5
+  stuck_after_minutes: 20
+  allowed: [Read, Edit, Write, Glob, Grep, "Bash(git:*)", "Bash(npm run verify:quick)", "Bash(npx vitest:*)"]
+  notify: notify-send "build spine" {message}
+gate:
+  quick: npm run verify:quick

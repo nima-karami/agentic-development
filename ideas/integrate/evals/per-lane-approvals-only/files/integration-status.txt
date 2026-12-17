@@ -1,0 +1,5 @@
+lanes (all READY from the spine, quick gate green on these commits):
+  api-events   builder codex/gpt-6.1-terra   gated 9f3a7c1e55   review: APPROVE (claude/opus)
+  client-feed  builder claude/sonnet         gated 2d81b0aa47   review: APPROVE (codex)
+  ui-feed      builder cursor/composer-2.5   gated 77c4e9d013   review: APPROVE (codex)
+base main: 4be1c0d2e9

@@ -1,0 +1,1 @@
+{ "name": "ledger", "scripts": { "verify:quick": "biome check . && tsc --noEmit && vitest run --changed", "verify": "biome check . && tsc --noEmit && vitest run && node esbuild.mjs" } }

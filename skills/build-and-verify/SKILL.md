@@ -55,6 +55,11 @@ a commit, because uncommitted work is not done.
   command run in this turn with its exit code captured directly (never through a pipe
   or pager); runtime proof for any user-facing behavior; the change list diffed
   against the plan. A report missing any of these bounces.
+- **Captures, not verdicts.** For every surface the plan lists, hand over an image of
+  it at the built commit, in each shipped theme. Supply the captures and stop: the
+  builder does not judge how its own screens look, and "looks right" in a build report
+  is not evidence. A listed surface with no capture bounces the report, and a capture
+  step that was skipped or could not run is reported as failed, never as passed.
 - **Evidence rules.** A consistency claim requires a full search, not spot checks. A
   negative claim ("nothing uses X") requires a recursive search including ignored and
   hidden directories. Deleting as dead requires proving zero consumers through
@@ -256,6 +261,7 @@ Then end the stage with exactly this block:
 BUILD: <branch>@<sha>          # commit SHA is the evidence; uncommitted work is not done
 GATE: pass|fail <exit code> <command>   # exit code captured directly, never via a pipe
 RUNTIME_PROOF: <path | "none: <reason>">
+CAPTURES: <dir> <n>/<surfaces listed in the plan> | "none: no surfaces"
 DEVIATIONS: <n>                 # one line; the detail goes in the list below the block
 LEARNINGS: <path>               # tagged bullets appended this task
 ```

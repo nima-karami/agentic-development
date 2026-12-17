@@ -270,6 +270,14 @@ check assumed was already on.
 
 ## Step 7 — Handoff
 
+**A plan that changes what the user sees lists its surfaces.** One row per screen and
+state the work adds or alters, each with the path of its design reference: an image
+file in the repository. A link, a frame id or "see the design" is not a reference —
+nobody downstream can be shown to have opened it. If the image is not in the repository,
+putting it there is the plan's first task. Where no design exists, the row says
+`no reference: <reason>` and the owner accepts that before the build starts. Every
+later stage reports against this list.
+
 **Interactive:** present the plan, write the file on the user's go, then emit the
 block. **Autonomous:** write the file, report the Step 6 checks, and end with exactly
 this block directly beneath them, so the loop can parse it without re-reading prose:
@@ -281,6 +289,7 @@ SLICES: <n>
 GROUPS: <n>            # file-disjoint parallel groups
 CLAIMS: <comma-separated exclusive paths>   # shared entry files two tasks can't both edit
 SCRIPT_CANDIDATES: <n>  # mechanical routines that should be a script, listed in the plan
+SURFACES: <n>           # user-facing screens and states changed, each with its reference path; 0 for non-UI work
 ```
 
 **Emit it exactly once, as the last thing you write** — after every scan and the

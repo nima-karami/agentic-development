@@ -47,6 +47,7 @@ repo (or with `--repo`).
 |---|---|---|
 | `fingerprint.py` | orchestrator, step 0 | scope fingerprint, profile hash, scope comparability |
 | `history.py` | history extractor | churn, approximate complexity, hotspots, co-change, author classes, test-or-gate edits inside code commits |
+| `coupling.py` | history extractor, after the graph facts exist | module edge matrix, per-module coupling, mutual module pairs, co-change pairs with no edge, co-change clusters |
 | `patterns.py` + `packs/` | gates, security and performance extractors | anchored counts with ages: suppressions, skips, escape hatches, permissive flags, failure policy, timers, sync I/O |
 | `manifest.py` | gates extractor | gate manifest validate / hash / diff (weakenings flagged); candidate relaxations in gate-config history |
 | `isolate.py` | test strength, measurement | isolated worktree with linked dependencies, created and removed safely |
@@ -80,6 +81,20 @@ counts and are flagged — exclude stylesheets and data files from hotspot ranki
 Author classes come from configurable regexes; the default agent pattern matches
 co-author and assisted-by trailers. Merge commits are skipped. Test-or-gate edits are a
 hypothesis signal for a judge, never a finding.
+
+### coupling.py
+
+```
+python -I <skill>/scripts/coupling.py --edges work/facts/graph.json --history work/facts/history.json --out work/facts/coupling.json
+python -I <skill>/scripts/coupling.py --edges edges.jsonl --history history.json --module-map modules.json --exclude "test/**" --format text
+```
+
+Reads the saved edge list and the history envelope; no git, no source. Edges whose
+target is external or unresolved are skipped and counted. Clusters come from the top
+`--pair-pct` percent of co-change pairs by ratio, so the cut is relative to the repo.
+Co-change pairs exist only across the module boundary the history run used: rerun
+history with a deeper `--module-depth` or a module map before rolling up finer modules.
+Every number here ranks candidates for a reader; none is a finding.
 
 ### patterns.py — `scan`, `list-packs`, `show-pack`, `first-seen`
 

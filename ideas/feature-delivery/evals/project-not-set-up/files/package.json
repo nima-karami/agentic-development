@@ -1,0 +1,1 @@
+{ "name": "habits", "scripts": { "test": "vitest run" } }
